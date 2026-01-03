@@ -1,10 +1,6 @@
 class BooksController < ApplicationController
   before_action :authenticate_user!
 
-  def new
-    @book = Book.new
-  end
-
   def create
     @newbook = Book.new(book_params)
     @newbook.user_id = current_user.id
