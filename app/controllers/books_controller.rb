@@ -10,10 +10,6 @@ class BooksController < ApplicationController
     @newbook.user_id = current_user.id
     if @newbook.save
       redirect_to book_path(@newbook),notice: 'You have created book successfully.'
-    else
-      @user = current_user
-      @books = Book.all
-      render :index
     end
   end
 
